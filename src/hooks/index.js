@@ -1,0 +1,1 @@
+export { useTfliteModel } from './useTfliteModel';

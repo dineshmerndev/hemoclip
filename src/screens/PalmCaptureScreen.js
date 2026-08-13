@@ -1,0 +1,52 @@
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { Header } from '../components/Header';
+import { ScreenWrapper } from '../components/ScreenWrapper';
+import { StepProgressIndicator } from '../components/StepProgressIndicator';
+import { RealCameraView } from '../components/RealCameraView';
+import { COLORS } from '../theme/theme';
+import { useScreening } from '../context/ScreeningContext';
+
+export const PalmCaptureScreen = ({ navigation }) => {
+  const { setPalmImage, t } = useScreening();
+
+  const handlePalmPhotoCaptured = (photoUri) => {
+    console.log('[✓] Real Palm Photo Captured:', photoUri);
+    setPalmImage(photoUri);
+    // Move to Step 3: Nail Screening
+    navigation.navigate('NailCaptureScreen');
+  };
+
+  return (
+    <ScreenWrapper>
+      <Header navigation={navigation} />
+      <StepProgressIndicator currentStep={2} />
+
+      <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
+        <View style={styles.mainBody}>
+          <Text style={styles.stepBadgeTitle}>{t.palmTitle || "Step 2: Palm Screening"}</Text>
+          <Text style={styles.headerTitle}>Palm Screening</Text>
+          <Text style={styles.instructionText}>
+            {t.palmInstruction || "Place your palm under the device light and capture a clear image."}
+          </Text>
+
+          {/* Real Phone Camera Viewfinder */}
+          <RealCameraView
+            guideType="palm"
+            guideText="Place Palm Center Here"
+            onPhotoCaptured={handlePalmPhotoCaptured}
+          />
+        </View>
+      </ScrollView>
+    </ScreenWrapper>
+  );
+};
+
+const styles = StyleSheet.create({
+  scrollView: { flex: 1 },
+  content: { flexGrow: 1, justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24 },
+  mainBody: { flex: 1 },
+  stepBadgeTitle: { fontSize: 14, fontWeight: '700', color: COLORS.primary, textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 4 },
+  headerTitle: { fontSize: 26, fontWeight: '900', color: COLORS.textPrimary },
+  instructionText: { fontSize: 16, color: COLORS.textSecondary, marginTop: 4, marginBottom: 16, lineHeight: 22 },
+});
